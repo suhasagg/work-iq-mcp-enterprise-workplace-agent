@@ -1834,12 +1834,7 @@ Phase 10: regional cells/DR.
 - [ ] security/load/chaos tests
 - [ ] DR/rollback
 
-## 174. Important production boundary
-
-This ZIP cannot contain your real Microsoft tenant, employee identity, Work IQ policy, Outlook/Teams/SharePoint content, OAuth consent or production credentials.
-
-Those are intentionally external configuration/identity boundaries.
-
+## 174. 
 The source implements the agent architecture and Work IQ integration seam without pretending to own resources that only exist in your Microsoft 365 environment.
 
 ## 175. Final design principle
