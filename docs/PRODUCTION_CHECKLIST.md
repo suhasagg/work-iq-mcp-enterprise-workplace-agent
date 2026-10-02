@@ -1,0 +1,15 @@
+# Production Checklist
+- [ ] Work IQ tenant enabled
+- [ ] Entra application/identity configured
+- [ ] delegated user permissions tested
+- [ ] tenant MCP mutation policy configured
+- [ ] path allow/deny policy
+- [ ] exact-action approval
+- [ ] DLP/information-flow controls
+- [ ] durable PostgreSQL run/task state
+- [ ] Redis/checkpointer
+- [ ] idempotency/reconciliation for sends/creates
+- [ ] schema cache/version handling
+- [ ] OTel/Azure Monitor
+- [ ] audit/SIEM
+- [ ] load/security/evaluation suites
