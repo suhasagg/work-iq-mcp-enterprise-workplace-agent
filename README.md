@@ -1865,3 +1865,107 @@ verified outcome + evidence + audit
 ```
 
 The LLM is allowed to reason flexibly. It is never allowed to invent authority.
+
+## Microsoft / Azure engineering — repository-specific visual gallery
+
+**Microsoft 365 workplace intelligence via Work IQ MCP.** Reuse existing LangGraph planner, Email/Meeting/File/Calendar/Teams/People specialists, capability gateway, verifier and approval/audit. Work IQ operations require tenant policy and supported permissions.
+
+These diagrams describe independent adaptation designs. Existing capabilities are distinguished from proposed integrations; they do not claim internal Microsoft architecture, live tenant access, deployment, certification or measured outcomes.
+
+### 01. Resource-oriented Work IQ discovery
+
+![work-iq-mcp-enterprise-workplace-agent: Resource-oriented Work IQ discovery](docs/graphics/microsoft-azure/01-resource-oriented-work-iq-discovery.svg)
+
+**Concept and step-by-step workflow:** Map natural language to supported generic MCP operation and resource path, inspect runtime schema, validate arguments and caller authority before invoking.
+
+**Diagram reading guide:** Workplace request → Resolve operation; Resolve operation → Discover resource schema; Discover resource schema → Validate scope; Validate scope → Typed capability. Arrows represent proposed dependencies or processing sequence; branching alternatives and synchronization are described in the workflow above.
+
+**How to adapt the current repository:** Reuse planner and Work IQ MCP client; pin supported schema/version and filter by tenant policy rather than attach thousands of Graph operations.
+
+**Expected outputs, failure handling and validation:** Unknown path, unsupported operation or schema drift fails closed.
+
+### 02. Meeting preparation fan-out
+
+![work-iq-mcp-enterprise-workplace-agent: Meeting preparation fan-out](docs/graphics/microsoft-azure/02-meeting-preparation-fan-out.svg)
+
+**Concept and step-by-step workflow:** Resolve meeting/time, read independently authorized calendar, mail, files and chat context, join evidence and produce briefing with source references.
+
+**Diagram reading guide:** Meeting goal → Calendar lookup; Meeting goal → Mail evidence; Meeting goal → File evidence; Meeting goal → Teams context; Calendar lookup → Joined briefing; Mail evidence → Joined briefing; File evidence → Joined briefing; Teams context → Joined briefing. Arrows represent proposed dependencies or processing sequence; branching alternatives and synchronization are described in the workflow above.
+
+**How to adapt the current repository:** Reuse specialist agents and verifier; introduce explicit required-branch barrier and scoped resource mappings.
+
+**Expected outputs, failure handling and validation:** Denied file is omitted with limitation; no broad mailbox or chat scan beyond granted scope.
+
+### 03. People and resource relationship
+
+![work-iq-mcp-enterprise-workplace-agent: People and resource relationship](docs/graphics/microsoft-azure/03-people-and-resource-relationship.svg)
+
+**Concept and step-by-step workflow:** Relate permitted meeting and resource metadata via explicit IDs, not inferred personal relationships; validate visibility for every resource before use.
+
+**Diagram reading guide:** Employee scope → Calendar event; Calendar event → Participants; Calendar event → Teams conversation; Teams conversation → SharePoint file; SharePoint file → Source evidence. Arrows represent proposed dependencies or processing sequence; branching alternatives and synchronization are described in the workflow above.
+
+**How to adapt the current repository:** Extend existing typed workplace context model with reference graph as proposed feature; retain Work IQ for authorized reads.
+
+**Expected outputs, failure handling and validation:** No cross-tenant or unauthorized relationship exposure; missing link remains unknown.
+
+### 04. Email draft approval
+
+![work-iq-mcp-enterprise-workplace-agent: Email draft approval](docs/graphics/microsoft-azure/04-email-draft-approval.svg)
+
+**Concept and step-by-step workflow:** Prepare draft from allowed evidence, show recipient and exact body, require review before any actual send. Revalidate current grant and payload.
+
+**Diagram reading guide:** User goal → Resolve recipient; Resolve recipient → Draft content; Draft content → Check scope and policy; Check scope and policy → Explicit send approval. Arrows represent proposed dependencies or processing sequence; branching alternatives and synchronization are described in the workflow above.
+
+**How to adapt the current repository:** Reuse Email Agent and gateway approval; implement supported Work IQ action only with tenant permission and provider reconciliation.
+
+**Expected outputs, failure handling and validation:** Changed recipient/body invalidates approval; ambiguous send cannot blindly retry.
+
+### 05. Work IQ and Entra identity
+
+![work-iq-mcp-enterprise-workplace-agent: Work IQ and Entra identity](docs/graphics/microsoft-azure/05-work-iq-and-entra-identity.svg)
+
+**Concept and step-by-step workflow:** Resolve caller and agent authorization, validate operation/resource against tenant policy and supported permission, then request only scoped capability.
+
+**Diagram reading guide:** Caller identity → Tenant policy; Agent workload → Tenant policy; Tenant policy → MCP gateway; MCP gateway → Allowed M365 resource. Arrows represent proposed dependencies or processing sequence; branching alternatives and synchronization are described in the workflow above.
+
+**How to adapt the current repository:** Reuse Entra authentication seam and policy gateway; do not assume app-only or delegated mode universally supported.
+
+**Expected outputs, failure handling and validation:** Test wrong tenant, revoked grant and unsupported account type; no credential in prompt.
+
+### 06. Meeting schedule change lifecycle
+
+![work-iq-mcp-enterprise-workplace-agent: Meeting schedule change lifecycle](docs/graphics/microsoft-azure/06-meeting-schedule-change-lifecycle.svg)
+
+**Concept and step-by-step workflow:** Retrieve current event and relevant availability, propose exact new time and recipients, obtain approval and compare current revision before any write.
+
+**Diagram reading guide:** Requested change → Read current event; Read current event → Propose exact update; Propose exact update → Approval pause; Approval pause → Recheck and reconcile. Arrows represent proposed dependencies or processing sequence; branching alternatives and synchronization are described in the workflow above.
+
+**How to adapt the current repository:** Reuse Calendar/Meeting agents and checkpointed review; add version or conflict checking where supported by provider.
+
+**Expected outputs, failure handling and validation:** Concurrent change or missing timezone requires clarification; no unapproved update.
+
+### 07. Workplace memory boundary
+
+![work-iq-mcp-enterprise-workplace-agent: Workplace memory boundary](docs/graphics/microsoft-azure/07-workplace-memory-boundary.svg)
+
+**Concept and step-by-step workflow:** Store minimal scoped context with source and validity, retrieve only allowed records; recheck source access and treat remembered facts as historical.
+
+**Diagram reading guide:** Task state → Scope and expiry; Cited file fact → Scope and expiry; Past reviewed decision → Scope and expiry; Scope and expiry → Verified recall. Arrows represent proposed dependencies or processing sequence; branching alternatives and synchronization are described in the workflow above.
+
+**How to adapt the current repository:** Reuse verifier/memory contract; introduce resource-specific retention and access revocation handling.
+
+**Expected outputs, failure handling and validation:** Test changed document ACL and stale fact; no unauthorized content from memory.
+
+### 08. Workplace scenario evaluation
+
+![work-iq-mcp-enterprise-workplace-agent: Workplace scenario evaluation](docs/graphics/microsoft-azure/08-workplace-scenario-evaluation.svg)
+
+**Concept and step-by-step workflow:** Use fictional tenant fixtures and scripted MCP responses to verify task routing, scope and evidence, then inspect write approval and recovery.
+
+**Diagram reading guide:** Synthetic meeting → Tool schema checks; Synthetic meeting → Permission checks; Synthetic meeting → Citation checks; Tool schema checks → Approval and replay; Permission checks → Approval and replay; Citation checks → Approval and replay. Arrows represent proposed dependencies or processing sequence; branching alternatives and synchronization are described in the workflow above.
+
+**How to adapt the current repository:** Extend existing tests with mock Work IQ resource discovery and operations; live testing requires approved tenant and licenses.
+
+**Expected outputs, failure handling and validation:** No actual tenant data or measured Work IQ performance; verify no unexpected sends.
+
+Microsoft references: [Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) · [Foundry Toolbox](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/tool-catalog) · [Work IQ MCP](https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/overview) · [Azure AI Search security filtering](https://learn.microsoft.com/azure/search/search-security-trimming-for-azure-search).
